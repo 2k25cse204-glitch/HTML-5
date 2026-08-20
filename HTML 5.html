@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ShopSphere - Responsive e-commerce product catalog">
+  <meta name="theme-color" content="#2563eb">
+  <title>ShopSphere | E-Commerce Store</title>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-width: 320px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #f59e0b;
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(1150px, calc(100% - 2rem));
+      margin: auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      color: var(--primary);
+      font-size: 1.5rem;
+      font-weight: 900;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    #cartCount {
+      background: var(--primary);
+      color: white;
+      padding: 2px 7px;
+      border-radius: 50%;
+      font-size: .75rem;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 70vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 8vw, 6rem);
+      line-height: 1;
+      letter-spacing: -4px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 25px auto;
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+
+    .eyebrow {
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-weight: bold;
+      font-size: .8rem;
+      margin-bottom: 15px;
+    }
+
+    .button {
+      display: inline-block;
+      border: 0;
+      border-radius: 10px;
+      background: var(--primary);
+      color: white;
+      padding: 12px 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Features */
+    .features {
+      background: white;
+      padding: 60px 0;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+    }
+
+    .feature {
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .feature p {
+      color: var(--muted);
+    }
+
+    /* Products */
+    .page-header {
+      padding: 50px 0 30px;
+    }
+
+    .page-header h1 {
+      font-size: clamp(2rem, 6vw, 4rem);
+      margin-bottom: 20px;
+    }
+
+    .search {
+      width: 100%;
+      max-width: 500px;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .status {
+      margin-bottom: 20px;
+      color: var(--muted);
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 25px;
+      padding-bottom: 70px;
+    }
+
+    .product {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform .2s;
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-image {
+      padding: 25px;
+    }
+
+    .product-image img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: contain;
+    }
+
+    .product-info {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .category {
+      color: var(--muted);
+      font-size: .75rem;
+      text-transform: uppercase;
+    }
+
+    .product h2 {
+      font-size: 1.05rem;
+      margin: 8px 0 15px;
+    }
+
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+    }
+
+    .add {
+      background: var(--primary);
+      color: white;
+      border: 0;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    /* Details */
+    .details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      padding: 60px 0;
+    }
+
+    .details img {
+      width: 100%;
+      max-height: 600px;
+      object-fit: contain;
+    }
+
+    .details h1 {
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 1;
+      margin: 15px 0;
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: bold;
+      margin: 20px 0;
+    }
+
+    /* Cart */
+    .cart {
+      padding-bottom: 70px;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 20px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+
+    .cart-item img {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+    }
+
+    .quantity {
+      width: 70px;
+      padding: 5px;
+      margin: 10px;
+    }
+
+    .remove {
+      color: #dc2626;
+      background: none;
+      border: 0;
+      font-weight: bold;
+    }
+
+    .summary {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      margin-top: 25px;
+    }
+
+    .empty,
+    .not-found {
+      text-align: center;
+      padding: 100px 0;
+    }
+
+    footer {
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 30px;
+      margin-top: 50px;
+    }
+
+    @media (max-width: 700px) {
+      .nav {
+        flex-direction: column;
+        padding: 15px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .details {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .cart-item {
+        grid-template-columns: 70px 1fr;
+      }
+
+      .cart-item img {
+        width: 70px;
+        height: 70px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#home" class="logo" aria-label="ShopSphere Home">
+        ShopSphere
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#cart">
+          Cart <span id="cartCount">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <!-- HOME -->
+    <section id="home" class="hero">
+      <div class="container">
+        <p class="eyebrow">Welcome to ShopSphere</p>
+
+        <h1>
+          Discover products you'll love.
+        </h1>
+
+        <p>
+          Explore our responsive e-commerce catalog,
+          search products, view details and manage your
+          shopping cart.
+        </p>
+
+        <a href="#products" class="button">
+          Shop Now
+        </a>
+      </div>
+    </section>
+
+    <section class="features" aria-label="Store features">
+      <div class="container feature-grid">
+
+        <article class="feature">
+          <h2>Quality Products</h2>
+          <p>
+            Browse a large collection of products.
+          </p>
+        </article>
+
+        <article class="feature">
+          <h2>Responsive Design</h2>
+          <p>
+            Works smoothly on mobile, tablet and desktop.
+          </p>
+        </article>
+
+        <article class="feature">
+          <h2>Persistent Cart</h2>
+          <p>
+            Cart data is saved automatically using localStorage.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="container">
+
+      <div class="page-header">
+
+        <p class="eyebrow">ShopSphere</p>
+
+        <h1>Products</h1>
+
+        <label for="search">
+          Search products
+        </label>
+
+        <input
+          id="search"
+          class="search"
+          type="search"
+          placeholder="Search products..."
+          autocomplete="off"
+        >
+
+      </div>
+
+      <p
+        id="status"
+        class="status"
+        role="status"
+        aria-live="polite"
+      >
+        Loading products...
+      </p>
+
+      <div
+        id="productGrid"
+        class="products"
+        aria-label="Product catalog"
+      ></div>
+
+    </section>
+
+    <!-- PRODUCT DETAILS -->
+    <section
+      id="details"
+      class="container"
+      aria-label="Product details"
+    ></section>
+
+    <!-- CART -->
+    <section
+      id="cart"
+      class="container cart"
+    >
+
+      <div class="page-header">
+        <p class="eyebrow">Shopping</p>
+        <h1>Your Cart</h1>
+      </div>
+
+      <div id="cartItems"></div>
+
+      <div
+        id="cartSummary"
+        class="summary"
+      ></div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>
+      &copy; 2026 ShopSphere. All rights reserved.
+    </p>
+  </footer>
+
+  <script>
+    const API =
+      "https://fakestoreapi.com/products";
+
+    let products = [];
+
+    let cart =
+      JSON.parse(
+        localStorage.getItem("shopsphere-cart")
+      ) || [];
+
+
+    /*
+      Save cart
+    */
+    function saveCart() {
+      localStorage.setItem(
+        "shopsphere-cart",
+        JSON.stringify(cart)
+      );
+
+      updateCartCount();
+    }
+
+
+    /*
+      Update cart counter
+    */
+    function updateCartCount() {
+      const count =
+        cart.reduce(
+          (total, item) =>
+            total + item.quantity,
+          0
+        );
+
+      document.getElementById(
+        "cartCount"
+      ).textContent = count;
+    }
+
+
+    /*
+      Fetch products
+    */
+    async function loadProducts() {
+
+      const status =
+        document.getElementById(
+          "status"
+        );
+
+      try {
+
+        status.textContent =
+          "Loading products...";
+
+        const response =
+          await fetch(API);
+
+        if (!response.ok) {
+          throw new Error(
+            "Unable to fetch products"
+          );
+        }
+
+        products =
+          await response.json();
+
+        status.textContent =
+          `${products.length} products available.`;
+
+        renderProducts(products);
+
+      } catch (error) {
+
+        console.error(error);
+
+        status.textContent =
+          "Unable to load products. Please check your internet connection and try again.";
+
+      }
+    }
+
+
+    /*
+      Render products
+    */
+    function renderProducts(list) {
+
+      const grid =
+        document.getElementById(
+          "productGrid"
+        );
+
+      grid.innerHTML = "";
+
+      if (list.length === 0) {
+
+        grid.innerHTML = `
+          <div class="empty">
+            <h2>No products found</h2>
+            <p>Try another search.</p>
+          </div>
+        `;
+
+        return;
+      }
+
+
+      list.forEach(product => {
+
+        const article =
+          document.createElement(
+            "article"
+          );
+
+        article.className =
+          "product";
+
+
+        article.innerHTML = `
+
+          <a
+            href="#details"
+            class="product-image"
+            onclick="showDetails(${product.id})"
+          >
+
+            <img
+              src="${product.image}"
+              alt="${escapeHTML(product.title)}"
+              width="300"
+              height="300"
+              loading="lazy"
+            >
+
+          </a>
+
+          <div class="product-info">
+
+            <span class="category">
+              ${escapeHTML(product.category)}
+            </span>
+
+            <h2>
+              ${escapeHTML(product.title)}
+            </h2>
+
+            <div class="product-bottom">
+
+              <strong>
+                $${product.price.toFixed(2)}
+              </strong>
+
+              <button
+                class="add"
+                type="button"
+                onclick="addToCart(${product.id})"
+              >
+                Add
+              </button>
+
+            </div>
+
+          </div>
+        `;
+
+        grid.appendChild(article);
+
+      });
+    }
+
+
+    /*
+      Search
+    */
+    document
+      .getElementById("search")
+      .addEventListener(
+        "input",
+        function () {
+
+          const query =
+            this.value
+              .trim()
+              .toLowerCase();
+
+          const filtered =
+            products.filter(product =>
+              product.title
+                .toLowerCase()
+                .includes(query)
+            );
+
+          renderProducts(filtered);
+        }
+      );
+
+
+    /*
+      Add to cart
+    */
+    function addToCart(id) {
+
+      const product =
+        products.find(
+          item => item.id === id
+        );
+
+      if (!product) return;
+
+
+      const existing =
+        cart.find(
+          item => item.id === id
+        );
+
+
+      if (existing) {
+
+        existing.quantity++;
+
+      } else {
+
+        cart.push({
+          id: product.id,
+          title: product.title,
+          price: product.price,
+          image: product.image,
+          quantity: 1
+        });
+
+      }
+
+
+      saveCart();
+
+      renderCart();
+
+      alert(
+        "Product added to cart!"
+      );
+    }
+
+
+    /*
+      Change quantity
+    */
+    function changeQuantity(
+      id,
+      quantity
+    ) {
+
+      const item =
+        cart.find(
+          product => product.id === id
+        );
+
+      if (!item) return;
+
+
+      if (quantity <= 0) {
+
+        removeFromCart(id);
+
+        return;
+      }
+
+
+      item.quantity =
+        Number(quantity);
+
+      saveCart();
+
+      renderCart();
+    }
+
+
+    /*
+      Remove item
+    */
+    function removeFromCart(id) {
+
+      cart =
+        cart.filter(
+          item => item.id !== id
+        );
+
+      saveCart();
+
+      renderCart();
+    }
+
+
+    /*
+      Render cart
+    */
+    function renderCart() {
+
+      const container =
+        document.getElementById(
+          "cartItems"
+        );
+
+      const summary =
+        document.getElementById(
+          "cartSummary"
+        );
+
+
+      if (cart.length === 0) {
+
+        container.innerHTML = `
+          <div class="empty">
+
+            <h2>
+              Your cart is empty.
+            </h2>
+
+            <p>
+              Add some products to get started.
+            </p>
+
+          </div>
+        `;
+
+        summary.innerHTML = "";
+
+        return;
+      }
+
+
+      container.innerHTML = "";
+
+
+      cart.forEach(item => {
+
+        const article =
+          document.createElement(
+            "article"
+          );
+
+        article.className =
+          "cart-item";
+
+
+        article.innerHTML = `
+
+          <img
+            src="${item.image}"
+            alt="${escapeHTML(item.title)}"
+            width="100"
+            height="100"
+          >
+
+          <div>
+
+            <h2>
+              ${escapeHTML(item.title)}
+            </h2>
+
+            <p>
+              $${item.price.toFixed(2)}
+            </p>
+
+            <label>
+              Quantity:
+
+              <input
+                class="quantity"
+                type="number"
+                min="1"
+                value="${item.quantity}"
+                onchange="changeQuantity(
+                  ${item.id},
+                  this.value
+                )"
+              >
+            </label>
+
+            <button
+              class="remove"
+              type="button"
+              onclick="removeFromCart(${item.id})"
+            >
+              Remove
+            </button>
+
+          </div>
+        `;
+
+        container.appendChild(article);
+
+      });
+
+
+      const total =
+        cart.reduce(
+          (sum, item) =>
+            sum +
+            item.price *
+            item.quantity,
+          0
+        );
+
+
+      summary.innerHTML = `
+
+        <h2>
+          Total:
+          $${total.toFixed(2)}
+        </h2>
+
+        <br>
+
+        <button
+          type="button"
+          class="button"
+          onclick="checkout()"
+        >
+          Checkout
+        </button>
+
+      `;
+    }
+
+
+    /*
+      Product details
+    */
+    async function showDetails(id) {
+
+      const details =
+        document.getElementById(
+          "details"
+        );
+
+      details.innerHTML =
+        "<p>Loading...</p>";
+
+
+      try {
+
+        const response =
+          await fetch(
+            `${API}/${id}`
+          );
+
+        if (!response.ok) {
+          throw new Error(
+            "Product not found"
+          );
+        }
+
+        const product =
+          await response.json();
+
+
+        details.innerHTML = `
+
+          <div class="details">
+
+            <div>
+              <img
+                src="${product.image}"
+                alt="${escapeHTML(product.title)}"
+                width="600"
+                height="600"
+              >
+            </div>
+
+            <div>
+
+              <span class="category">
+                ${escapeHTML(product.category)}
+              </span>
+
+              <h1>
+                ${escapeHTML(product.title)}
+              </h1>
+
+              <p class="price">
+                $${product.price.toFixed(2)}
+              </p>
+
+              <p>
+                ${escapeHTML(product.description)}
+              </p>
+
+              <br>
+
+              <button
+                class="button"
+                type="button"
+                onclick="addToCart(${product.id})"
+              >
+                Add to Cart
+              </button>
+
+            </div>
+
+          </div>
+        `;
+
+      } catch (error) {
+
+        details.innerHTML = `
+          <div class="empty">
+            <h2>
+              Unable to load product.
+            </h2>
+          </div>
+        `;
+
+      }
+    }
+
+
+    /*
+      Checkout
+    */
+    function checkout() {
+
+      if (cart.length === 0) {
+        alert(
+          "Your cart is empty."
+        );
+
+        return;
+      }
+
+      alert(
+        "Demo checkout successful!"
+      );
+
+      cart = [];
+
+      saveCart();
+
+      renderCart();
+    }
+
+
+    /*
+      Basic HTML escaping
+    */
+    function escapeHTML(value) {
+
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+
+    /*
+      Initialize application
+    */
+    updateCartCount();
+
+    renderCart();
+
+    loadProducts();
+  </script>
+
+</body>
+</html>
